@@ -1,0 +1,155 @@
+{
+ "oracle_h1": {
+  "persistence (last observed day)": {
+   "MAPE %": 2.0711,
+   "MAE (MU)": 99.1922,
+   "RMSE (MU)": 131.0773,
+   "MAE / reference": 0.5299,
+   "bias (MU)": 0.0263
+  },
+  "same weekday last week": {
+   "MAPE %": 3.8359,
+   "MAE (MU)": 187.1815,
+   "RMSE (MU)": 256.423,
+   "MAE / reference": 1.0,
+   "bias (MU)": -0.9843
+  },
+  "same day last year, scaled by growth": {
+   "MAPE %": 3.4659,
+   "MAE (MU)": 168.2959,
+   "RMSE (MU)": 224.3382,
+   "MAE / reference": 0.8991,
+   "bias (MU)": 2.4265
+  },
+  "regression: trend, calendar, weather": {
+   "MAPE %": 2.962,
+   "MAE (MU)": 144.3051,
+   "RMSE (MU)": 188.8121,
+   "MAE / reference": 0.7709,
+   "bias (MU)": -42.1129
+  },
+  "regression on the recent level": {
+   "MAPE %": 1.031,
+   "MAE (MU)": 49.6761,
+   "RMSE (MU)": 68.6683,
+   "MAE / reference": 0.2654,
+   "bias (MU)": -0.0585
+  },
+  "gradient boosting on the recent level": {
+   "MAPE %": 1.1135,
+   "MAE (MU)": 53.8574,
+   "RMSE (MU)": 74.427,
+   "MAE / reference": 0.2877,
+   "bias (MU)": 2.1271
+  },
+  "gradient boosting on raw demand (ablation)": {
+   "MAPE %": 1.5436,
+   "MAE (MU)": 76.6787,
+   "RMSE (MU)": 113.4735,
+   "MAE / reference": 0.4096,
+   "bias (MU)": -23.4394
+  }
+ },
+ "oracle_h7": {
+  "persistence (last observed day)": {
+   "MAPE %": 3.8359,
+   "MAE (MU)": 187.1815,
+   "RMSE (MU)": 256.423,
+   "MAE / reference": 1.0,
+   "bias (MU)": -0.9843
+  },
+  "same weekday last week": {
+   "MAPE %": 3.8359,
+   "MAE (MU)": 187.1815,
+   "RMSE (MU)": 256.423,
+   "MAE / reference": 1.0,
+   "bias (MU)": -0.9843
+  },
+  "same day last year, scaled by growth": {
+   "MAPE %": 5.2077,
+   "MAE (MU)": 253.9241,
+   "RMSE (MU)": 329.5015,
+   "MAE / reference": 1.3566,
+   "bias (MU)": -1.625
+  },
+  "regression: trend, calendar, weather": {
+   "MAPE %": 2.9899,
+   "MAE (MU)": 145.6582,
+   "RMSE (MU)": 190.2947,
+   "MAE / reference": 0.7782,
+   "bias (MU)": -42.5543
+  },
+  "regression on the recent level": {
+   "MAPE %": 2.2544,
+   "MAE (MU)": 108.4521,
+   "RMSE (MU)": 144.4444,
+   "MAE / reference": 0.5794,
+   "bias (MU)": 9.0613
+  },
+  "gradient boosting on the recent level": {
+   "MAPE %": 2.5215,
+   "MAE (MU)": 119.9818,
+   "RMSE (MU)": 158.8822,
+   "MAE / reference": 0.641,
+   "bias (MU)": -2.2841
+  },
+  "gradient boosting on raw demand (ablation)": {
+   "MAPE %": 3.1031,
+   "MAE (MU)": 149.4854,
+   "RMSE (MU)": 200.2524,
+   "MAE / reference": 0.7986,
+   "bias (MU)": -58.1922
+  }
+ },
+ "known_h1": {
+  "same weekday last week": {
+   "MAPE %": 3.8359,
+   "MAE (MU)": 187.1815,
+   "RMSE (MU)": 256.423,
+   "MAE / reference": 1.0,
+   "bias (MU)": -0.9843
+  },
+  "regression on the recent level": {
+   "MAPE %": 1.1623,
+   "MAE (MU)": 56.4343,
+   "RMSE (MU)": 77.8746,
+   "MAE / reference": 0.3015,
+   "bias (MU)": -2.9827
+  },
+  "gradient boosting on the recent level": {
+   "MAPE %": 1.2952,
+   "MAE (MU)": 62.8563,
+   "RMSE (MU)": 87.5692,
+   "MAE / reference": 0.3358,
+   "bias (MU)": 1.3738
+  }
+ },
+ "known_h7": {
+  "same weekday last week": {
+   "MAPE %": 3.8359,
+   "MAE (MU)": 187.1815,
+   "RMSE (MU)": 256.423,
+   "MAE / reference": 1.0,
+   "bias (MU)": -0.9843
+  },
+  "regression on the recent level": {
+   "MAPE %": 3.1393,
+   "MAE (MU)": 154.5761,
+   "RMSE (MU)": 204.1189,
+   "MAE / reference": 0.8258,
+   "bias (MU)": -17.712
+  },
+  "gradient boosting on the recent level": {
+   "MAPE %": 3.7731,
+   "MAE (MU)": 182.7758,
+   "RMSE (MU)": 235.757,
+   "MAE / reference": 0.9765,
+   "bias (MU)": -9.4787
+  }
+ },
+ "interval": {
+  "low": -0.025952331957024594,
+  "high": 0.020146934776277714,
+  "coverage": 0.8986301369863013
+ }
+}
