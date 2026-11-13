@@ -10,6 +10,11 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits
+
+# Trees on a few thousand rows: OpenMP threads cost more than they save, and with another
+# process busy on the machine a fit went from 0.8 s on one thread to 10 s on all of them.
+ONE_THREAD = {"limits": 1, "user_api": "openmp"}
 
 CALENDAR = [f"dow_{k}" for k in range(1, 7)] + [f"{f}{k}" for k in range(1, 5) for f in ("sin", "cos")] + \
     ["diwali", "after_diwali", "holi", "holiday", "lockdown"]
@@ -96,11 +101,13 @@ class Boosting:
         self.m = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05, max_leaf_nodes=31,
                                                min_samples_leaf=20, l2_regularization=1.0,
                                                random_state=self.seed)
-        self.m.fit(rows[self.cols], np.log(rows["y"] / rows["level"]))
+        with threadpool_limits(**ONE_THREAD):
+            self.m.fit(rows[self.cols], np.log(rows["y"] / rows["level"]))
         return self
 
     def predict(self, rows):
-        return rows["level"].to_numpy() * np.exp(self.m.predict(rows[self.cols]))
+        with threadpool_limits(**ONE_THREAD):
+            return rows["level"].to_numpy() * np.exp(self.m.predict(rows[self.cols]))
 
 
 class BoostingRaw:
@@ -113,11 +120,13 @@ class BoostingRaw:
 
     def fit(self, rows):
         self.m = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05, random_state=0)
-        self.m.fit(rows[self.cols], rows["y"])
+        with threadpool_limits(**ONE_THREAD):
+            self.m.fit(rows[self.cols], rows["y"])
         return self
 
     def predict(self, rows):
-        return self.m.predict(rows[self.cols])
+        with threadpool_limits(**ONE_THREAD):
+            return self.m.predict(rows[self.cols])
 
 
 ALL = [Persistence, WeeklyNaive, YearlyNaive, Regression, LevelRegression, Boosting, BoostingRaw]
