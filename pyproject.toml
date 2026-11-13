@@ -1,0 +1,15 @@
+[project]
+name = "power-demand-forecast"
+version = "1.0.0"
+description = "Day-ahead and week-ahead forecasts of India's daily electricity demand, backtested"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.2", "scikit-learn>=1.5", "holidays>=0.50", "matplotlib>=3.8", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["forecast", "experiments"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
